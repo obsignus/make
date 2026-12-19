@@ -156,12 +156,71 @@
         {
             "label": "Make",
             "baseUrl": "https://eu1.make.com/api",
-            "appId": "obsignus",
+            "appId": "obsignus-sxva7v",
             "appVersion": 1,
             "idMapping": {
-                "connection": [],
-                "module": [],
-                "function": [],
+                "connection": [
+                    {
+                        "local": "obsignus",
+                        "remote": "obsignus-sxva7v"
+                    }
+                ],
+                "module": [
+                    {
+                        "local": "timestampFile",
+                        "remote": "timestampFile"
+                    },
+                    {
+                        "local": "verifyTimestamp",
+                        "remote": "verifyTimestamp"
+                    },
+                    {
+                        "local": "getQuota",
+                        "remote": "getQuota"
+                    },
+                    {
+                        "local": "makeApiCall",
+                        "remote": "makeApiCall"
+                    }
+                ],
+                "function": [
+                    {
+                        "local": "sha256Hex",
+                        "remote": "sha256Hex"
+                    },
+                    {
+                        "local": "inflateRaw",
+                        "remote": "inflateRaw"
+                    },
+                    {
+                        "local": "readZip",
+                        "remote": "readZip"
+                    },
+                    {
+                        "local": "fileKind",
+                        "remote": "fileKind"
+                    },
+                    {
+                        "local": "openProof",
+                        "remote": "openProof"
+                    },
+                    {
+                        "local": "timestampRequest",
+                        "remote": "timestampRequest"
+                    },
+                    {
+                        "local": "timestampResult",
+                        "remote": "timestampResult"
+                    },
+                    {
+                        "local": "verifyRequest",
+                        "remote": "verifyRequest"
+                    },
+                    {
+                        "local": "errorMessage",
+                        "remote": "errorMessage"
+                    }
+                ],
                 "rpc": [],
                 "webhook": []
             },

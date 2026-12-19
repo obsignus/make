@@ -20,7 +20,7 @@ Make checks the key by reading its quota, which uses no time stamp.
 ## Limits and errors
 
 - A file that cannot be time-stamped as asked (empty, not a PDF, protected with a password, larger than 25 MB for a time-stamped PDF) is refused before anything is sent to Obsignus.
-- A problem with the file or the proof raises a data error: with **Allow storing of incomplete executions** on, the bundle waits in the incomplete executions and the scenario goes on. A refused request never counts.
+- A problem with the file or the proof raises a data error: with **Allow storing of incomplete executions** on, the run is kept in the incomplete executions and the scenario goes on. A refused request never counts.
 - An invalid or revoked API key deactivates the scenario: create a new key and update the connection.
 - When the balance is used up or has expired, the run fails with a link to the packs.
 - A test key makes a limited number of test time stamps a day, until midnight UTC.

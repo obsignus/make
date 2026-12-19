@@ -3,7 +3,7 @@ function readZip(data, names) {
     // only the entries of those names (without their folder) are read; the others come without
     // data. Null when the data is not a ZIP archive. Throws a sentence that says what is wrong
     // when the archive is damaged, encrypted, or not made as Obsignus makes it.
-    const zip = Buffer.isBuffer(data) ? data : data instanceof Uint8Array ? Buffer.from(data) : null;
+    const zip = Buffer.isBuffer(data) ? data : ArrayBuffer.isView(data) ? Buffer.from(data.buffer, data.byteOffset, data.byteLength) : null;
     if (!zip || zip.length < 22 || zip.readUInt32LE(0) !== 0x04034b50) return null;
     const fail = (message) => {
         throw new Error(message);
