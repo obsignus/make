@@ -42,7 +42,7 @@
             {
                 "name": "signed_sha256",
                 "type": "text",
-                "label": "SHA-256 hash time-stamped"
+                "label": "Time-stamped SHA-256 hash"
             }
         ]
     },
@@ -97,6 +97,16 @@
                     "name": "modified_after",
                     "type": "boolean",
                     "label": "Modified after the time stamp"
+                },
+                {
+                    "name": "field",
+                    "type": "text",
+                    "label": "PDF field"
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "label": "Reason"
                 }
             ]
         }

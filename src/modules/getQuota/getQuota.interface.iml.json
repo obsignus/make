@@ -37,6 +37,11 @@
                 "label": "Free time stamps"
             },
             {
+                "name": "used",
+                "type": "uinteger",
+                "label": "Free time stamps used"
+            },
+            {
                 "name": "remaining",
                 "type": "uinteger",
                 "label": "Free time stamps left"
@@ -45,6 +50,11 @@
                 "name": "expires_at",
                 "type": "date",
                 "label": "Valid until"
+            },
+            {
+                "name": "expired",
+                "type": "boolean",
+                "label": "Expired"
             }
         ]
     },
@@ -57,6 +67,11 @@
                 "name": "daily_limit",
                 "type": "uinteger",
                 "label": "Test time stamps a day"
+            },
+            {
+                "name": "used_today",
+                "type": "uinteger",
+                "label": "Test time stamps used today"
             },
             {
                 "name": "remaining_today",
