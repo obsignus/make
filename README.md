@@ -22,10 +22,10 @@ The connection asks for an Obsignus API key, created in the API tab of the [Obsi
 ## How it behaves
 
 - Each time stamp uses one from the balance of the API key. A refused request and a failure on the side of Obsignus count for nothing. Verify a time stamp and Get quota are free.
-- A test time stamp says so in its output, with **Test time stamp** set to Yes and a note: it has no value as proof.
+- A test time stamp says so in its output, with **Test time stamp** set to true and a note: it has no value as proof.
 - A file that cannot be time-stamped as asked (empty, not a PDF, protected with a password, over 25 MB for a time-stamped PDF) is refused before anything is sent to Obsignus. So is a file that is no proof of Obsignus, or a proof bundle of a hash without its file.
 - The error codes of Obsignus decide the Make error type. A problem with the file or the proof (`file_empty`, `pdf_unreadable`, `signature_unreadable` and the like) raises a `DataError`, which Make can keep as an incomplete execution. A revoked key raises `InvalidAccessTokenError`, which deactivates the scenario. Obsignus answers `429` both for the rate limit and for the daily limit of a test key: `rate_limited` stays a `RateLimitError`, which Make retries after a pause, and `test_daily_limit` becomes a `RuntimeError`, since retrying before midnight UTC cannot help. `5xx` answers are `ConnectionError`s, which Make retries.
-- The custom IML functions of Make have neither a `crypto` nor a `zlib` module. The app computes SHA-256 and reads ZIP archives in plain JavaScript, in custom IML functions with their tests (`src/functions`): `sha256Hex`, `inflateRaw` (DEFLATE, after zlib's reference decoder), `readZip`, `fileKind`, `openProof`, `timestampRequest`, `timestampResult`, `verifyRequest` and `errorMessage`, which holds the messages of the error codes. They are app code, so a change reaches the app even after it is approved.
+- The custom IML functions of Make have neither a `crypto` nor a `zlib` module. The app computes SHA-256 and reads ZIP archives in plain JavaScript, in custom IML functions with their tests (`src/functions`): `sha256Hex`, `inflateRaw` (DEFLATE, after zlib's reference decoder), `readZip`, `fileKind`, `openProof`, `timestampRequest`, `timestampResult`, `verifyRequest` and `errorMessage`, which holds the messages of the error codes.
 
 Every request carries `User-Agent: make-obsignus/1.0`. Mention it when you contact support: it tells your requests apart in the logs of the API. The full reference is in the [API documentation](https://obsignus.com/docs/).
 
@@ -40,6 +40,6 @@ node scripts/make-app.mjs deploy --icon
 
 Deploying needs a Make API token with the `sdk-apps:read` and `sdk-apps:write` scopes, in `MAKE_API_TOKEN` or in `.secrets/apikey` (ignored by git). `branding/make-logo-512.png` is the logo: Make paints its transparent areas in the theme colour `#A4282B` and its black areas in white.
 
-## License
+## Licence
 
 MIT
