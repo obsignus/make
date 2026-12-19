@@ -1,0 +1,18 @@
+{
+    "url": "https://api.obsignus.com/v1/quota",
+    "method": "GET",
+    "headers": {
+        "Authorization": "Bearer {{parameters.apiKey}}",
+        "User-Agent": "make-obsignus/1.0"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{if(statusCode == 401, 'The Obsignus API key is invalid or has been revoked.', errorMessage(body.error, body, statusCode))}}{{if(body.error, ' (error code: ' + body.error + ')', '')}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

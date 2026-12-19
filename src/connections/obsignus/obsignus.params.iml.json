@@ -1,0 +1,10 @@
+[
+    {
+        "name": "apiKey",
+        "type": "password",
+        "label": "API key",
+        "required": true,
+        "editable": true,
+        "help": "Create a key in the API tab of your [Obsignus dashboard](https://obsignus.com/dashboard/). A live key starts with `obs_live_`; a test key, which starts with `obs_test_`, makes free test time stamps with no value as proof."
+    }
+]

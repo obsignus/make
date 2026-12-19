@@ -1,0 +1,27 @@
+{
+    "baseUrl": "https://api.obsignus.com/v1",
+    "headers": {
+        "Authorization": "Bearer {{connection.apiKey}}",
+        "User-Agent": "make-obsignus/1.0"
+    },
+    "timeout": "{{common.timeout}}",
+    "response": {
+        "error": {
+            "401": {
+                "type": "InvalidAccessTokenError",
+                "message": "[401] {{errorMessage(body.error, body, statusCode)}}{{if(body.error, ' (error code: ' + body.error + ')', '')}}"
+            },
+            "429": {
+                "type": "{{if(body.error == 'rate_limited', 'RateLimitError', 'RuntimeError')}}",
+                "message": "[429] {{errorMessage(body.error, body, statusCode)}}{{if(body.error, ' (error code: ' + body.error + ')', '')}}"
+            },
+            "type": "{{if(contains(',file_missing,file_empty,file_too_large,file_and_digest,invalid_digest,invalid_lang,pdf_unreadable,pdf_encrypted,signature_missing,signature_unreadable,unsupported_digest_algorithm,container_unreadable,container_too_large,', ',' + body.error + ','), 'DataError', if(statusCode >= 500, 'ConnectionError', 'RuntimeError'))}}",
+            "message": "[{{statusCode}}] {{errorMessage(body.error, body, statusCode)}}{{if(body.error, ' (error code: ' + body.error + ')', '')}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "label": "Obsignus",
+    "description": "Gives files a qualified eIDAS electronic time stamp, sending only their SHA-256 hash, and verifies time stamps.",
+    "theme": "#A4282B",
+    "language": "en",
+    "icon": "branding/make-logo-512.png"
+}

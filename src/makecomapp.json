@@ -1,0 +1,171 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": "general/common.json",
+        "readme": "README.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "obsignus": {
+                "label": "Obsignus",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/obsignus/obsignus.communication.iml.json",
+                    "params": "connections/obsignus/obsignus.params.iml.json",
+                    "common": null
+                }
+            }
+        },
+        "module": {
+            "timestampFile": {
+                "label": "Time-stamp a file",
+                "description": "Gives a file a qualified electronic time stamp, proof that it existed exactly as it is at the date and time of the run. By default only its SHA-256 hash is sent.",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "obsignus",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/timestampFile/timestampFile.communication.iml.json",
+                    "staticParams": "modules/timestampFile/timestampFile.static-params.iml.json",
+                    "mappableParams": "modules/timestampFile/timestampFile.mappable-params.iml.json",
+                    "interface": "modules/timestampFile/timestampFile.interface.iml.json",
+                    "samples": "modules/timestampFile/timestampFile.samples.iml.json",
+                    "scope": "modules/timestampFile/timestampFile.scope.iml.json"
+                }
+            },
+            "verifyTimestamp": {
+                "label": "Verify a time stamp",
+                "description": "Checks a proof bundle, a time-stamped PDF, an .asics envelope or a .tsr proof: whether the file is unchanged, since when, and whether the time stamp is qualified.",
+                "moduleType": "action",
+                "actionCrud": "read",
+                "connection": "obsignus",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/verifyTimestamp/verifyTimestamp.communication.iml.json",
+                    "staticParams": "modules/verifyTimestamp/verifyTimestamp.static-params.iml.json",
+                    "mappableParams": "modules/verifyTimestamp/verifyTimestamp.mappable-params.iml.json",
+                    "interface": "modules/verifyTimestamp/verifyTimestamp.interface.iml.json",
+                    "samples": "modules/verifyTimestamp/verifyTimestamp.samples.iml.json",
+                    "scope": "modules/verifyTimestamp/verifyTimestamp.scope.iml.json"
+                }
+            },
+            "getQuota": {
+                "label": "Get quota",
+                "description": "Returns the time stamps left on the API key, the date until which they are valid, and the daily limit of a test key. Uses no time stamp.",
+                "moduleType": "action",
+                "actionCrud": "read",
+                "connection": "obsignus",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/getQuota/getQuota.communication.iml.json",
+                    "staticParams": "modules/getQuota/getQuota.static-params.iml.json",
+                    "mappableParams": "modules/getQuota/getQuota.mappable-params.iml.json",
+                    "interface": "modules/getQuota/getQuota.interface.iml.json",
+                    "samples": "modules/getQuota/getQuota.samples.iml.json",
+                    "scope": "modules/getQuota/getQuota.scope.iml.json"
+                }
+            },
+            "makeApiCall": {
+                "label": "Make an API call",
+                "description": "Sends a custom API call to Obsignus. You can use this to call endpoints that aren't covered by existing modules.",
+                "moduleType": "universal",
+                "actionCrud": null,
+                "connection": "obsignus",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/makeApiCall/makeApiCall.communication.iml.json",
+                    "staticParams": "modules/makeApiCall/makeApiCall.static-params.iml.json",
+                    "mappableParams": "modules/makeApiCall/makeApiCall.mappable-params.iml.json",
+                    "interface": "modules/makeApiCall/makeApiCall.interface.iml.json",
+                    "samples": "modules/makeApiCall/makeApiCall.samples.iml.json",
+                    "scope": "modules/makeApiCall/makeApiCall.scope.iml.json"
+                }
+            }
+        },
+        "function": {
+            "sha256Hex": {
+                "label": "sha256Hex",
+                "codeFiles": {
+                    "code": "functions/sha256Hex/sha256Hex.iml.js",
+                    "test": "functions/sha256Hex/sha256Hex.test.js"
+                }
+            },
+            "inflateRaw": {
+                "label": "inflateRaw",
+                "codeFiles": {
+                    "code": "functions/inflateRaw/inflateRaw.iml.js",
+                    "test": "functions/inflateRaw/inflateRaw.test.js"
+                }
+            },
+            "readZip": {
+                "label": "readZip",
+                "codeFiles": {
+                    "code": "functions/readZip/readZip.iml.js",
+                    "test": "functions/readZip/readZip.test.js"
+                }
+            },
+            "fileKind": {
+                "label": "fileKind",
+                "codeFiles": {
+                    "code": "functions/fileKind/fileKind.iml.js",
+                    "test": "functions/fileKind/fileKind.test.js"
+                }
+            },
+            "openProof": {
+                "label": "openProof",
+                "codeFiles": {
+                    "code": "functions/openProof/openProof.iml.js",
+                    "test": "functions/openProof/openProof.test.js"
+                }
+            },
+            "timestampRequest": {
+                "label": "timestampRequest",
+                "codeFiles": {
+                    "code": "functions/timestampRequest/timestampRequest.iml.js",
+                    "test": "functions/timestampRequest/timestampRequest.test.js"
+                }
+            },
+            "timestampResult": {
+                "label": "timestampResult",
+                "codeFiles": {
+                    "code": "functions/timestampResult/timestampResult.iml.js",
+                    "test": "functions/timestampResult/timestampResult.test.js"
+                }
+            },
+            "verifyRequest": {
+                "label": "verifyRequest",
+                "codeFiles": {
+                    "code": "functions/verifyRequest/verifyRequest.iml.js",
+                    "test": "functions/verifyRequest/verifyRequest.test.js"
+                }
+            },
+            "errorMessage": {
+                "label": "errorMessage",
+                "codeFiles": {
+                    "code": "functions/errorMessage/errorMessage.iml.js",
+                    "test": "functions/errorMessage/errorMessage.test.js"
+                }
+            }
+        },
+        "rpc": {},
+        "webhook": {}
+    },
+    "origins": [
+        {
+            "label": "Make",
+            "baseUrl": "https://eu1.make.com/api",
+            "appId": "obsignus",
+            "appVersion": 1,
+            "idMapping": {
+                "connection": [],
+                "module": [],
+                "function": [],
+                "rpc": [],
+                "webhook": []
+            },
+            "apikeyFile": "../.secrets/apikey"
+        }
+    ]
+}

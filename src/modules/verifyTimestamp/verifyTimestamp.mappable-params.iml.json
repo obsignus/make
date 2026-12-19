@@ -1,0 +1,48 @@
+[
+    {
+        "name": "proof",
+        "type": "collection",
+        "label": "Proof",
+        "required": true,
+        "spec": [
+            {
+                "name": "fileName",
+                "type": "filename",
+                "label": "File name",
+                "required": true,
+                "semantic": "file:name"
+            },
+            {
+                "name": "data",
+                "type": "buffer",
+                "label": "Data",
+                "required": true,
+                "semantic": "file:data"
+            }
+        ],
+        "help": "What to verify: an Obsignus proof bundle (.zip) as it is, without unzipping it, a time-stamped PDF, an .asics envelope or a .tsr proof."
+    },
+    {
+        "name": "document",
+        "type": "collection",
+        "label": "Document",
+        "required": false,
+        "spec": [
+            {
+                "name": "fileName",
+                "type": "filename",
+                "label": "File name",
+                "required": false,
+                "semantic": "file:name"
+            },
+            {
+                "name": "data",
+                "type": "buffer",
+                "label": "Data",
+                "required": false,
+                "semantic": "file:data"
+            }
+        ],
+        "help": "For a proof bundle of a hash or a .tsr proof: the file it time-stamps. Make computes its SHA-256 hash, and only the hash is sent."
+    }
+]

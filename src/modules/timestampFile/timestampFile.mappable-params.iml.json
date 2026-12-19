@@ -1,0 +1,43 @@
+[
+    {
+        "name": "fileName",
+        "type": "filename",
+        "label": "File name",
+        "required": true,
+        "semantic": "file:name",
+        "help": "Name of the file, with its extension. For example, `contract.pdf`. The proof bundle names the file with it."
+    },
+    {
+        "name": "data",
+        "type": "buffer",
+        "label": "Data",
+        "required": true,
+        "semantic": "file:data",
+        "help": "Content of the file to time-stamp, of any type and size. Make computes its SHA-256 hash, and only the hash and the file name are sent to Obsignus."
+    },
+    {
+        "name": "timestampedPdf",
+        "type": "boolean",
+        "label": "Time-stamped PDF",
+        "required": false,
+        "default": false,
+        "help": "Yes: send the PDF itself, of up to 25 MB, so that it comes back with the time stamp inside it. No: only the hash of the file is sent."
+    },
+    {
+        "name": "language",
+        "type": "select",
+        "label": "Attestation language",
+        "required": false,
+        "options": [
+            {
+                "label": "English",
+                "value": "en"
+            },
+            {
+                "label": "French",
+                "value": "fr"
+            }
+        ],
+        "help": "The language of attestation.txt in the proof bundle. Empty: the language of your Obsignus account."
+    }
+]

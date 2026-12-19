@@ -1,0 +1,26 @@
+{
+    "fileName": "obsignus-ts_d4020c7a05bb1d7c5a71.zip",
+    "timestamp_id": "ts_d4020c7a05bb1d7c5a71",
+    "time": "2026-12-19T10:00:00.000Z",
+    "level": "RFC3161",
+    "format": "tsr",
+    "test": false,
+    "sent": "hash",
+    "document_name": "contract.pdf",
+    "sha256": "9f2c1b7e8a3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1d2c3b4a5f6e7d8c9b",
+    "contents": [
+        "contract.pdf.tsr",
+        "timestamp.tsr",
+        "certificates.pem",
+        "SHA256SUMS",
+        "attestation.txt",
+        "journal.json"
+    ],
+    "mode": "live",
+    "quota": {
+        "remaining": 41,
+        "limit": 42,
+        "used": 1,
+        "reset": "2027-12-19T10:00:00.000Z"
+    }
+}

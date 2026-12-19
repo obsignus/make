@@ -1,0 +1,99 @@
+[
+    {
+        "name": "fileName",
+        "type": "filename",
+        "label": "File name",
+        "semantic": "file:name"
+    },
+    {
+        "name": "data",
+        "type": "buffer",
+        "label": "Data",
+        "semantic": "file:data"
+    },
+    {
+        "name": "timestamp_id",
+        "type": "text",
+        "label": "Time stamp ID"
+    },
+    {
+        "name": "time",
+        "type": "date",
+        "label": "Time"
+    },
+    {
+        "name": "level",
+        "type": "text",
+        "label": "Level"
+    },
+    {
+        "name": "format",
+        "type": "text",
+        "label": "Format"
+    },
+    {
+        "name": "test",
+        "type": "boolean",
+        "label": "Test time stamp"
+    },
+    {
+        "name": "sent",
+        "type": "text",
+        "label": "Sent"
+    },
+    {
+        "name": "document_name",
+        "type": "text",
+        "label": "Document name"
+    },
+    {
+        "name": "sha256",
+        "type": "text",
+        "label": "SHA-256 hash"
+    },
+    {
+        "name": "contents",
+        "type": "array",
+        "label": "Bundle contents",
+        "spec": {
+            "type": "text"
+        }
+    },
+    {
+        "name": "mode",
+        "type": "text",
+        "label": "Key mode"
+    },
+    {
+        "name": "quota",
+        "type": "collection",
+        "label": "Quota",
+        "spec": [
+            {
+                "name": "remaining",
+                "type": "uinteger",
+                "label": "Time stamps left"
+            },
+            {
+                "name": "limit",
+                "type": "uinteger",
+                "label": "Time stamps available"
+            },
+            {
+                "name": "used",
+                "type": "uinteger",
+                "label": "Time stamps used"
+            },
+            {
+                "name": "reset",
+                "type": "date",
+                "label": "End of current period"
+            }
+        ]
+    },
+    {
+        "name": "note",
+        "type": "text",
+        "label": "Note"
+    }
+]

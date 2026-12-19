@@ -1,0 +1,25 @@
+name: CI
+
+# By hand only (Actions tab, Run workflow), before a deploy: the repository is private and
+# GitHub bills its minutes. `node scripts/make-app.mjs check` runs the same on a computer.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+
+      # No dependencies: the script only parses the app files and runs the function tests.
+      - name: Check the app source
+        run: node scripts/make-app.mjs check

@@ -1,0 +1,73 @@
+[
+    {
+        "name": "mode",
+        "type": "text",
+        "label": "Key mode"
+    },
+    {
+        "name": "plan",
+        "type": "text",
+        "label": "Plan"
+    },
+    {
+        "name": "credits",
+        "type": "collection",
+        "label": "Balance",
+        "spec": [
+            {
+                "name": "remaining",
+                "type": "uinteger",
+                "label": "Time stamps left"
+            },
+            {
+                "name": "expires_at",
+                "type": "date",
+                "label": "Valid until"
+            }
+        ]
+    },
+    {
+        "name": "trial",
+        "type": "collection",
+        "label": "Free time stamps",
+        "spec": [
+            {
+                "name": "credits",
+                "type": "uinteger",
+                "label": "Free time stamps"
+            },
+            {
+                "name": "remaining",
+                "type": "uinteger",
+                "label": "Free time stamps left"
+            },
+            {
+                "name": "expires_at",
+                "type": "date",
+                "label": "Valid until"
+            }
+        ]
+    },
+    {
+        "name": "test",
+        "type": "collection",
+        "label": "Test key",
+        "spec": [
+            {
+                "name": "daily_limit",
+                "type": "uinteger",
+                "label": "Test time stamps a day"
+            },
+            {
+                "name": "remaining_today",
+                "type": "uinteger",
+                "label": "Test time stamps left today"
+            },
+            {
+                "name": "resets_at",
+                "type": "date",
+                "label": "Test limit resets at"
+            }
+        ]
+    }
+]

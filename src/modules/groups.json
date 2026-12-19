@@ -1,0 +1,21 @@
+[
+    {
+        "label": "Time stamps",
+        "modules": [
+            "timestampFile",
+            "verifyTimestamp"
+        ]
+    },
+    {
+        "label": "Account",
+        "modules": [
+            "getQuota"
+        ]
+    },
+    {
+        "label": "Other",
+        "modules": [
+            "makeApiCall"
+        ]
+    }
+]

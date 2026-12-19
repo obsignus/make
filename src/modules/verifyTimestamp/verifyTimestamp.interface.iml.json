@@ -1,0 +1,136 @@
+[
+    {
+        "name": "verdict",
+        "type": "text",
+        "label": "Verdict"
+    },
+    {
+        "name": "proof",
+        "type": "text",
+        "label": "Proof"
+    },
+    {
+        "name": "format",
+        "type": "text",
+        "label": "Format"
+    },
+    {
+        "name": "reason",
+        "type": "text",
+        "label": "Reason"
+    },
+    {
+        "name": "file",
+        "type": "collection",
+        "label": "File",
+        "spec": [
+            {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+            },
+            {
+                "name": "size",
+                "type": "uinteger",
+                "label": "Size (bytes)"
+            },
+            {
+                "name": "sha256",
+                "type": "text",
+                "label": "SHA-256 hash"
+            },
+            {
+                "name": "signed_sha256",
+                "type": "text",
+                "label": "SHA-256 hash time-stamped"
+            }
+        ]
+    },
+    {
+        "name": "timestamps",
+        "type": "array",
+        "label": "Time stamps",
+        "spec": {
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "time",
+                    "type": "date",
+                    "label": "Time"
+                },
+                {
+                    "name": "verdict",
+                    "type": "text",
+                    "label": "Verdict"
+                },
+                {
+                    "name": "valid",
+                    "type": "boolean",
+                    "label": "Valid"
+                },
+                {
+                    "name": "qualified",
+                    "type": "boolean",
+                    "label": "Qualified"
+                },
+                {
+                    "name": "test",
+                    "type": "boolean",
+                    "label": "Test time stamp"
+                },
+                {
+                    "name": "authority",
+                    "type": "text",
+                    "label": "Authority"
+                },
+                {
+                    "name": "trusted",
+                    "type": "boolean",
+                    "label": "Trusted"
+                },
+                {
+                    "name": "long_term",
+                    "type": "boolean",
+                    "label": "Long-term validation data"
+                },
+                {
+                    "name": "modified_after",
+                    "type": "boolean",
+                    "label": "Modified after the time stamp"
+                }
+            ]
+        }
+    },
+    {
+        "name": "checked",
+        "type": "collection",
+        "label": "Checked",
+        "spec": [
+            {
+                "name": "input",
+                "type": "text",
+                "label": "Proof file"
+            },
+            {
+                "name": "kind",
+                "type": "text",
+                "label": "Kind"
+            },
+            {
+                "name": "document",
+                "type": "text",
+                "label": "Document"
+            },
+            {
+                "name": "sent",
+                "type": "text",
+                "label": "Sent"
+            },
+            {
+                "name": "note",
+                "type": "text",
+                "label": "Note"
+            }
+        ]
+    }
+]

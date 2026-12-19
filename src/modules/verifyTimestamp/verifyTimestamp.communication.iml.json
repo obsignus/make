@@ -1,0 +1,15 @@
+{
+    "url": "/verify",
+    "method": "POST",
+    "temp": {
+        "request": "{{verifyRequest(parameters.proof.fileName, parameters.proof.data, parameters.document.fileName, parameters.document.data)}}"
+    },
+    "type": "multipart/form-data",
+    "body": "{{temp.request.body}}",
+    "response": {
+        "output": {
+            "{{...}}": "{{body}}",
+            "checked": "{{temp.request.checked}}"
+        }
+    }
+}

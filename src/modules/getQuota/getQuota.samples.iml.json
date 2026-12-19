@@ -1,0 +1,13 @@
+{
+    "mode": "live",
+    "plan": "volume",
+    "credits": {
+        "remaining": 41,
+        "expires_at": "2027-12-18T10:00:00.000Z"
+    },
+    "test": {
+        "daily_limit": 50,
+        "remaining_today": 50,
+        "resets_at": "2026-12-20T00:00:00.000Z"
+    }
+}

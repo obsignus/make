@@ -1,0 +1,29 @@
+{
+    "verdict": "intact",
+    "proof": "timestamp",
+    "format": "tsr",
+    "file": {
+        "name": null,
+        "size": null,
+        "sha256": "9f2c1b7e8a3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1d2c3b4a5f6e7d8c9b",
+        "signed_sha256": "9f2c1b7e8a3d4c5b6a7f8e9d0c1b2a3f4e5d6c7b8a9f0e1d2c3b4a5f6e7d8c9b"
+    },
+    "timestamps": [
+        {
+            "time": "2026-12-19T10:00:00.000Z",
+            "verdict": "intact",
+            "valid": true,
+            "qualified": true,
+            "test": false,
+            "trusted": true,
+            "long_term": false,
+            "modified_after": false
+        }
+    ],
+    "checked": {
+        "input": "obsignus-ts_d4020c7a05bb1d7c5a71.zip",
+        "kind": "bundle",
+        "document": "contract.pdf",
+        "sent": "hash"
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "url": "/quota",
+    "method": "GET",
+    "response": {
+        "output": "{{body}}"
+    }
+}

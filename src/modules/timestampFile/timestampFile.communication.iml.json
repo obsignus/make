@@ -1,0 +1,19 @@
+{
+    "url": "/timestamp",
+    "method": "POST",
+    "temp": {
+        "request": "{{timestampRequest(parameters.fileName, parameters.data, parameters.timestampedPdf, parameters.language)}}"
+    },
+    "type": "multipart/form-data",
+    "body": "{{temp.request.body}}",
+    "response": {
+        "type": {
+            "200": "binary",
+            "*": "automatic"
+        },
+        "output": {
+            "{{...}}": "{{timestampResult(headers, body, temp.request)}}",
+            "data": "{{body}}"
+        }
+    }
+}
