@@ -13,6 +13,8 @@ function verifyRequest(proofName, proofData, documentName, documentData) {
     if (!proof || !proof.length) fail(`The Proof field is empty: map ${proofs}.`);
     const doc = bin(documentData);
     const hasDocument = Boolean(doc && doc.length);
+    // What is mapped in Document goes before the file found with the proof, even without data.
+    const mapped = documentName || (documentData || '').length;
     const max = 25 * 1024 * 1024;
     const mb = (bytes) => `${(bytes / 1048576).toFixed(1)} MB`;
     // A proof bundle weighs what its time-stamped PDF weighs, with its proof.
@@ -24,14 +26,17 @@ function verifyRequest(proofName, proofData, documentName, documentData) {
         const note = hasDocument ? `${pdfName} carries its time stamp inside it and is verified on its own: the Document field was not used.` : undefined;
         return { body: { file: { value: pdf, options: { filename: pdfName, contentType: 'application/pdf' } } }, checked: { document: pdfName, ...checked, sent: 'file', note } };
     };
-    // The hash of the mapped document or, without one, of the `file` found in `place`.
-    const sendHash = (token, tokenName, checked, file, place) => ({
-        body: {
-            signature: { value: token, options: { filename: tokenName, contentType: 'application/octet-stream' } },
-            sha256: iml.sha256Hex(hasDocument ? doc : file.data),
-        },
-        checked: { ...checked, document: hasDocument ? String(documentName || '').trim() || 'the document' : `${file.name}, in ${place}`, sent: 'hash' },
-    });
+    // The hash of the mapped document or, when nothing is mapped, of the `file` found in `place`.
+    const sendHash = (token, tokenName, checked, file, place) => {
+        if (mapped && !hasDocument) fail(`The file mapped in the Document field has no data: map the file to check, or leave the field empty to check ${file.name} in ${place}.`);
+        return {
+            body: {
+                signature: { value: token, options: { filename: tokenName, contentType: 'application/octet-stream' } },
+                sha256: iml.sha256Hex(hasDocument ? doc : file.data),
+            },
+            checked: { ...checked, document: hasDocument ? String(documentName || '').trim() || 'the document' : `${file.name}, in ${place}`, sent: 'hash' },
+        };
+    };
     const kind = iml.fileKind(proof);
     if (kind === 'pdf') return sendPdf(proof, input, { input, kind: 'pdf' });
     if (kind === 'token') {
@@ -43,8 +48,7 @@ function verifyRequest(proofName, proofData, documentName, documentData) {
     }
     let opened;
     try {
-        // What is mapped in Document goes before the file kept in a bundle, even when it is empty.
-        opened = iml.openProof(proof, !documentName && !(documentData || '').length);
+        opened = iml.openProof(proof, !hasDocument);
     } catch (error) {
         fail(`${name} cannot be opened: ${error.message} Map it as it was received.`);
     }
@@ -53,7 +57,7 @@ function verifyRequest(proofName, proofData, documentName, documentData) {
         return sendHash(token, `${file.name}.tst`, { input, kind: 'envelope' }, file, 'the envelope');
     }
     if (!opened) fail(`${name} is a ZIP archive, but not an Obsignus proof bundle or an .asics envelope.`);
-    const { original, object, token, kept } = opened.bundle;
+    const { object, token, kept, ask } = opened.bundle;
     const checked = { input, kind: 'bundle' };
     const objectKind = iml.fileKind(object.data);
     if (objectKind === 'pdf') return sendPdf(object.data, object.name, { ...checked, document: `${object.name}, in the bundle` });
@@ -69,10 +73,7 @@ function verifyRequest(proofName, proofData, documentName, documentData) {
         return sendHash(token, `${file.name}.tsr`, checked, file, `the envelope ${object.name}`);
     }
     if (objectKind === 'token') {
-        if (!hasDocument && !(kept && kept.data)) {
-            const why = kept ? `The file in this proof bundle cannot be read: ${kept.error} Map` : `This proof bundle time-stamps ${original} by its hash: map`;
-            fail(`${why} ${original} in the Document field. Only its SHA-256 hash is sent.`);
-        }
+        if (!hasDocument && !(kept && kept.data)) fail(ask);
         return sendHash(object.data, object.name, checked, kept, 'the bundle');
     }
     return fail(`${name} holds ${object.name}, which is not a time-stamp proof this module can check.`);

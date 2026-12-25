@@ -1,11 +1,12 @@
 function openProof(data, withFile) {
     // A ZIP archive opened as Obsignus makes them, without unzipping it anywhere: a proof bundle
-    // gives { bundle: { journal, original, object, token, kept } }, with the name of the original
-    // file and the object time-stamped (the .tsr proof of a hash, the time-stamped PDF or the .asics
-    // envelope); an ASiC-S envelope with a time-stamp token gives { envelope: { file, token } }.
-    // Null for another archive. Throws a sentence when the archive cannot be read. Only the entries
-    // it needs are decompressed. With `withFile`, `kept` is the original file when it is in the
-    // bundle, next to its proof: { name, data }, or { name, error } when it cannot be read.
+    // gives { bundle: { journal, original, object, token, kept, ask } }, with the name of the
+    // original file and the object time-stamped (the .tsr proof of a hash, the time-stamped PDF or
+    // the .asics envelope); an ASiC-S envelope with a time-stamp token gives
+    // { envelope: { file, token } }. Null for another archive. Throws a sentence when the archive
+    // cannot be read. Only the entries it needs are decompressed. With `withFile`, `kept` is the
+    // original file when it is in the bundle, next to its proof: { name, data }, or { name, error }
+    // when it cannot be read. `ask` is the sentence that asks for the original file of a hash.
     const listed = iml.readZip(data, []);
     if (!listed) return null;
     const base = (name) => name.replace(/\\/g, '/').split('/').pop();
@@ -46,13 +47,16 @@ function openProof(data, withFile) {
                 kept = { name: file, error: error.message };
             }
         }
+        const original = named || object.replace(/\.tsr$/i, '');
+        const why = kept && kept.error ? `The file in this proof bundle cannot be read: ${kept.error} Map` : `This proof bundle time-stamps ${original} by its hash: map`;
         return {
             bundle: {
                 journal,
-                original: named || object.replace(/\.tsr$/i, ''),
+                original,
                 object: { name: object, data: entry(object).data },
                 token: entry('timestamp.tsr').data,
                 kept,
+                ask: `${why} ${original} in the Document field. Only its SHA-256 hash is sent.`,
             },
         };
     }

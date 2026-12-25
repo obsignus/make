@@ -109,7 +109,10 @@ it('puts the Document field before the file in the bundle', () => {
     assert.strictEqual(plan.checked.document, 'minutes-v2.txt');
     // A mapped file without data is asked for: the copy in the bundle never stands in for it.
     for (const mapped of [['minutes-v2.txt', Buffer.alloc(0)], ['minutes-v2.txt'], ['', 'text']]) {
-        assert.throws(() => verifyRequest('minutes.zip', both, ...mapped), /map minutes\.txt in the Document field/);
+        assert.throws(
+            () => verifyRequest('minutes.zip', both, ...mapped),
+            /^Error: The file mapped in the Document field has no data: map the file to check, or leave the field empty to check minutes\.txt in the bundle\.$/
+        );
     }
     // Nothing is mapped.
     for (const empty of [['', Buffer.alloc(0)], ['', ''], [null, null]]) {
@@ -144,6 +147,27 @@ it('checks an .asics envelope with the file it holds, or the document mapped', (
     const changed = verifyRequest('notes.txt.asics', envelope('notes.txt', 'Notes'), 'notes-v2.txt', DOCUMENT);
     assert.strictEqual(changed.body.sha256, iml.sha256Hex(DOCUMENT));
     assert.strictEqual(changed.checked.document, 'notes-v2.txt');
+});
+
+it('asks for the file mapped without data, instead of checking the one in the envelope', () => {
+    const alone = envelope('notes.txt', 'Notes');
+    const inBundle = bundle('notes.txt.asics', alone);
+    const asked = (place) => new RegExp(`^Error: The file mapped in the Document field has no data: map the file to check, or leave the field empty to check notes\\.txt in ${place}\\.$`);
+    for (const mapped of [['notes-v2.txt', Buffer.alloc(0)], ['notes-v2.txt'], ['', 'text']]) {
+        assert.throws(() => verifyRequest('notes.txt.asics', alone, ...mapped), asked('the envelope'));
+        assert.throws(() => verifyRequest('obsignus-ts.zip', inBundle, ...mapped), asked('the envelope notes\\.txt\\.asics'));
+    }
+    // Nothing is mapped.
+    for (const empty of [['', Buffer.alloc(0)], ['', ''], [null, null]]) {
+        assert.strictEqual(verifyRequest('notes.txt.asics', alone, ...empty).checked.document, 'notes.txt, in the envelope');
+        assert.strictEqual(verifyRequest('obsignus-ts.zip', inBundle, ...empty).checked.document, 'notes.txt, in the envelope notes.txt.asics');
+    }
+    // A time-stamped PDF is verified on its own, whatever is mapped, in a bundle too.
+    for (const proof of [PDF, bundle('devis.pdf', PDF)]) {
+        assert.strictEqual(verifyRequest('proof', proof, 'devis.pdf', Buffer.alloc(0)).checked.sent, 'file');
+    }
+    // Without a file in the bundle, the file is asked for by its name.
+    assert.throws(() => verifyRequest('minutes.zip', bundle('minutes.txt.tsr', TSR), 'minutes.txt', Buffer.alloc(0)), /: map minutes\.txt in the Document field\./);
 });
 
 it('refuses what is not a proof', () => {
