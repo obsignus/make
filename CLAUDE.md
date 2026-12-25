@@ -33,7 +33,11 @@ elle doit figurer dans le CLAUDE.md de chaque depot.
   une fonction en appelle une autre par `iml.nom()`. Les tests sont au format de Make
   (`it`, `assert`), sans zlib, et passent dans `check`.
 - Deploiement par l'API SDK Apps (`node scripts/make-app.mjs deploy`) avec un jeton dans
-  `.secrets/apikey` (ignore par git) : ne jamais le lire, l'afficher ni le commiter.
+  `.secrets/apikey` (ignore par git) : ne jamais le lire, l'afficher ni le commiter. Ce depot
+  n'en a pas (19 et 25/12/2026) et celui d'un autre depot ne se prend pas : passer alors par
+  l'editeur de Make, dans le Chrome de Jamal (`/apps/obsignus-sxva7v/1/functions/<nom>`,
+  `modules/<nom>/expect`, `docs`). Une fonction se pose avant celle qui l'appelle, et
+  l'empreinte de chaque element se compare au fichier du depot avant d'enregistrer.
 - Jamais de cle live ni d'horodatage live depuis un essai : un horodatage live consomme un
   vrai jeton. Un essai reel se fait avec une cle de test (`obs_test_`).
 - Textes publics en anglais (README, CHANGELOG, `src/README.md`, libelles et aides des
