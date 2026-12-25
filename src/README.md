@@ -13,7 +13,7 @@ Make checks the key by reading its quota, which uses no time stamp.
 ## Modules
 
 - **Time-stamp a file** takes a file from a previous module, for example a contract downloaded from Google Drive or received by email. By default Make computes its SHA-256 hash, and only the hash and the file name are sent to Obsignus: the document itself never reaches Obsignus. With **Time-stamped PDF** set to Yes, a PDF of up to 25 MB is sent instead, and comes back with the time stamp inside it. The module returns the proof bundle, a ZIP file to keep as it is, with the time of the time stamp and the quota of the API key. Each run uses one time stamp.
-- **Verify a time stamp** checks a proof bundle as it is, without unzipping it, a time-stamped PDF, an .asics envelope or a .tsr proof: whether the file is unchanged, since when, and whether the time stamp is qualified. For the proof bundle of a hash or a .tsr proof, map the file it time-stamps in **Document**: only its hash is sent. Verifying uses no time stamp.
+- **Verify a time stamp** checks a proof bundle as it is, without unzipping it, a time-stamped PDF, an .asics envelope or a .tsr proof: whether the file is unchanged, since when, and whether the time stamp is qualified. For the proof bundle of a hash or a .tsr proof, map the file it time-stamps in **Document**: only its hash is sent. When the bundle also holds that file, next to its proof, **Document** can stay empty. A file mapped there is the one checked. Verifying uses no time stamp.
 - **Get quota** returns the time stamps left on the API key, the date until which they are valid, and the daily limit of a test key. It uses no time stamp.
 - **Make an API call** sends any request to the [Obsignus API](https://obsignus.com/docs/) with your connection.
 

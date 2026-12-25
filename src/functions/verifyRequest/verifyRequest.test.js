@@ -36,15 +36,17 @@ const zip = (files) => {
 const TOKEN = Buffer.from("300d06092a864886f70d010702a000", "hex");
 const TSR = Buffer.from("3014300302010030" + "0d06092a864886f70d010702a000", "hex");
 const PDF = Buffer.from("%PDF-1.7\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF\n");
-// A proof bundle: the object time-stamped, the token, the attestation and the journal.
-const bundle = (object, content, extra = {}) =>
+// A proof bundle: the object time-stamped, the token, the attestation and the journal; `kept`
+// adds files to it, as a person who keeps their file with its proof does.
+const bundle = (object, content, kept = {}) =>
     zip({
+        ...kept,
         [object]: content,
         "timestamp.tsr": TSR,
         "certificates.pem": "-----BEGIN CERTIFICATE-----\n",
         SHA256SUMS: "",
         "attestation.txt": "Attestation",
-        "journal.json": JSON.stringify({ seal_id: "ts_0123456789abcdef0123", mode: "live", level: "RFC3161", format: "tsr", document: { name: "minutes.txt" }, events: [{ event: "timestamped", at: "2026-12-19T10:00:00Z" }], ...extra }),
+        "journal.json": JSON.stringify({ seal_id: "ts_0123456789abcdef0123", mode: "live", level: "RFC3161", format: "tsr", document: { name: "minutes.txt" }, events: [{ event: "timestamped", at: "2026-12-19T10:00:00Z" }] }),
     });
 const envelope = (name, content) => zip({ mimetype: "application/vnd.etsi.asic-s+zip", [name]: content, "META-INF/timestamp.tst": TOKEN });
 
@@ -81,6 +83,58 @@ it('reads a proof bundle as it is: a hash, a PDF or an envelope', () => {
     assert.strictEqual(ofEnvelope.checked.document, 'notes.txt, in the envelope notes.txt.asics');
 });
 
+it('checks a bundle that also holds its file as it is, with the hash of that file', () => {
+    const plan = verifyRequest('minutes.zip', bundle('minutes.txt.tsr', TSR, { 'minutes.txt': DOCUMENT }));
+    assert.ok(plan.body.signature.value.equals(TSR));
+    assert.strictEqual(plan.body.signature.options.filename, 'minutes.txt.tsr');
+    assert.strictEqual(plan.body.sha256, iml.sha256Hex(DOCUMENT));
+    // The file itself is never sent.
+    assert.deepStrictEqual(Object.keys(plan.body), ['signature', 'sha256']);
+    assert.deepStrictEqual(plan.checked, { input: 'minutes.zip', kind: 'bundle', document: 'minutes.txt, in the bundle', sent: 'hash' });
+});
+
+it('sends the hash of a file changed in the bundle, which Obsignus tells from the proof', () => {
+    const changed = Buffer.from('Minutes of the meeting, changed');
+    const plan = verifyRequest('minutes.zip', bundle('minutes.txt.tsr', TSR, { 'minutes.txt': changed }));
+    assert.strictEqual(plan.body.sha256, iml.sha256Hex(changed));
+    assert.notStrictEqual(plan.body.sha256, iml.sha256Hex(DOCUMENT));
+    assert.strictEqual(plan.checked.document, 'minutes.txt, in the bundle');
+});
+
+it('puts the Document field before the file in the bundle', () => {
+    const both = bundle('minutes.txt.tsr', TSR, { 'minutes.txt': DOCUMENT });
+    const other = Buffer.from('Another copy');
+    const plan = verifyRequest('minutes.zip', both, 'minutes-v2.txt', other);
+    assert.strictEqual(plan.body.sha256, iml.sha256Hex(other));
+    assert.strictEqual(plan.checked.document, 'minutes-v2.txt');
+    // A mapped file without data is asked for: the copy in the bundle never stands in for it.
+    for (const mapped of [['minutes-v2.txt', Buffer.alloc(0)], ['minutes-v2.txt'], ['', 'text']]) {
+        assert.throws(() => verifyRequest('minutes.zip', both, ...mapped), /map minutes\.txt in the Document field/);
+    }
+    // Nothing is mapped.
+    for (const empty of [['', Buffer.alloc(0)], ['', ''], [null, null]]) {
+        assert.strictEqual(verifyRequest('minutes.zip', both, ...empty).checked.document, 'minutes.txt, in the bundle');
+    }
+});
+
+it('refuses a bundle whose two files are not a file and its proof', () => {
+    const refused = /^Error: minutes\.zip is a ZIP archive, but not an Obsignus proof bundle or an \.asics envelope\.$/;
+    for (const kept of [{ 'invoice.txt': DOCUMENT }, { 'minutes.txt': DOCUMENT, 'notes.txt': 'x' }]) {
+        assert.throws(() => verifyRequest('minutes.zip', bundle('minutes.txt.tsr', TSR, kept)), refused);
+    }
+});
+
+it('asks for the file of the bundle when it cannot be read there', () => {
+    const both = bundle('minutes.txt.tsr', TSR, { 'minutes.txt': DOCUMENT });
+    // The file is the first entry: its method becomes one that is not read here (LZMA).
+    both.writeUInt16LE(14, both.indexOf(Buffer.from('504b0102', 'hex')) + 10);
+    assert.throws(
+        () => verifyRequest('minutes.zip', both),
+        /^Error: The file in this proof bundle cannot be read: minutes\.txt uses a compression method this module does not read\. Map minutes\.txt in the Document field\. Only its SHA-256 hash is sent\.$/
+    );
+    assert.strictEqual(verifyRequest('minutes.zip', both, 'minutes.txt', DOCUMENT).body.sha256, iml.sha256Hex(DOCUMENT));
+});
+
 it('checks an .asics envelope with the file it holds, or the document mapped', () => {
     const plan = verifyRequest('notes.txt.asics', envelope('notes.txt', 'Notes'));
     assert.ok(plan.body.signature.value.equals(TOKEN));
@@ -96,6 +150,7 @@ it('refuses what is not a proof', () => {
     assert.throws(() => verifyRequest('minutes.txt', DOCUMENT), /is not a proof bundle, a time-stamped PDF, an \.asics envelope or a \.tsr proof/);
     assert.throws(() => verifyRequest('archive.zip', zip({ 'a.txt': 'one' })), /is a ZIP archive, but not an Obsignus proof bundle/);
     assert.throws(() => verifyRequest('proof.zip', Buffer.alloc(0)), /The Proof field is empty/);
+    assert.throws(() => verifyRequest('video.zip', Buffer.alloc(60 * 1024 * 1024)), /^Error: video\.zip weighs 60\.0 MB, more than a proof bundle, .* unzip it, then map its \.tsr proof in the Proof field and that file in the Document field\.$/);
     const cut = bundle('minutes.txt.tsr', TSR);
     assert.throws(() => verifyRequest('cut.zip', cut.subarray(0, cut.length - 30)), /^Error: cut\.zip cannot be opened: .* Map it as it was received\.$/);
 });

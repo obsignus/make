@@ -28,7 +28,10 @@ function readZip(data, names) {
         if (p + 46 > end || zip.readUInt32LE(p) !== 0x02014b50) fail('The central directory is damaged.');
         const flags = zip.readUInt16LE(p + 8);
         const nameLength = zip.readUInt16LE(p + 28);
-        const name = zip.subarray(p + 46, p + 46 + nameLength).toString(flags & 0x800 ? 'utf8' : 'latin1');
+        const nameBytes = zip.subarray(p + 46, p + 46 + nameLength);
+        // The Finder of macOS writes UTF-8 names without the flag that says so.
+        const utf8 = nameBytes.toString('utf8');
+        const name = flags & 0x800 || !utf8.includes('\ufffd') ? utf8 : nameBytes.toString('latin1');
         const entry = {
             name,
             encrypted: (flags & 1) === 1,

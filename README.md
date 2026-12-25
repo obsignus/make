@@ -15,7 +15,7 @@ A time stamp proves that a file existed, exactly as it is, at a given date and t
 
 Time-stamp a file computes the SHA-256 hash of the mapped file in Make and sends it to `POST /v1/timestamp` with the file name, as multipart/form-data. With **Time-stamped PDF** set to Yes, it sends the PDF itself, of up to 25 MB, which comes back with the time stamp inside it. It returns the proof bundle as a Make file, as Obsignus made it, with the time of the time stamp, its level and format, and the quota of the API key from the `X-Quota` headers.
 
-Verify a time stamp reads the proof as it is: a proof bundle without unzipping it, a time-stamped PDF, an `.asics` envelope or a `.tsr` proof. A time-stamped PDF is sent itself. Otherwise the module sends the time-stamp token with the SHA-256 hash of the file it covers, computed in Make: the file in the envelope, or the file mapped in **Document**.
+Verify a time stamp reads the proof as it is: a proof bundle without unzipping it, a time-stamped PDF, an `.asics` envelope or a `.tsr` proof. A time-stamped PDF is sent itself. Otherwise the module sends the time-stamp token with the SHA-256 hash of the file it covers, computed in Make: the file mapped in **Document** or, when that field is empty, the file in the envelope or the one kept in the bundle next to its proof (`devis.pdf` and `devis.pdf.tsr`).
 
 The connection asks for an Obsignus API key, created in the API tab of the [Obsignus dashboard](https://obsignus.com/dashboard/), and checks it against `GET /v1/quota`, which uses no time stamp. The key is sent only to `api.obsignus.com`.
 

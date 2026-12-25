@@ -53,6 +53,19 @@ it('reads only the entries named, by their name without folder', () => {
     assert.deepStrictEqual(readZip(zip({ 'a.txt': 'one' }), []), [{ name: 'a.txt' }]);
 });
 
+it('reads UTF-8 names that the archive does not declare, as the Finder of macOS writes them', () => {
+    // The flags of the only entry, in the central directory.
+    const undeclared = (archive) => {
+        archive.writeUInt16LE(0, archive.indexOf(Buffer.from('504b0102', 'hex')) + 8);
+        return archive;
+    };
+    assert.strictEqual(readZip(undeclared(zip({ 'e\u0301te\u0301.pdf': 'x' })))[0].name, 'e\u0301te\u0301.pdf');
+    // Not UTF-8: one byte, one character.
+    const latin1 = undeclared(zip({ 'ete.pdf': 'x' }));
+    latin1[latin1.lastIndexOf('ete.pdf')] = 0xe9;
+    assert.strictEqual(readZip(latin1)[0].name, '\u00e9te.pdf');
+});
+
 it('returns null for what is not a ZIP archive, and refuses a damaged one', () => {
     assert.strictEqual(readZip(Buffer.from('%PDF-1.7')), null);
     assert.strictEqual(readZip('text'), null);

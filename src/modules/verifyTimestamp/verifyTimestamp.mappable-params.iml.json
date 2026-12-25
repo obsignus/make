@@ -43,6 +43,6 @@
                 "semantic": "file:data"
             }
         ],
-        "help": "For a proof bundle of a hash or a .tsr proof: the file it time-stamps. Make computes its SHA-256 hash, and only the hash is sent."
+        "help": "For a proof bundle of a hash or a .tsr proof: the file it time-stamps. Make computes its SHA-256 hash, and only the hash is sent. Leave it empty when the bundle also holds that file."
     }
 ]
